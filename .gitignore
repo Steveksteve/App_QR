@@ -1,0 +1,20 @@
+# Gradle / build
+.gradle/
+build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.DS_Store
+
+# Secrets et config locale (clé Safe Browsing, chemin du SDK)
+local.properties
+*.jks
+*.keystore
+keystore.properties
