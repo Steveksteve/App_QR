@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bouclier avec coche, entouré des coins d'un viseur de QR code. Zone sûre : 66dp au centre. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M27,37 V30 Q27,27 30,27 H37 M71,27 H78 Q81,27 81,30 V37 M81,71 V78 Q81,81 78,81 H71 M37,81 H30 Q27,81 27,78 V71" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,33 L71,39 V53 C71,64 63.5,71.5 54,75 C44.5,71.5 37,64 37,53 V39 Z" />
+    <path
+        android:strokeColor="#FF1D4ED8"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M46,54 L51.5,59.5 L62.5,48" />
+</vector>

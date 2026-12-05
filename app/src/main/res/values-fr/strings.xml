@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Commun -->
+    <string name="back">Retour</string>
+    <string name="cancel">Annuler</string>
+
+    <!-- Navigation -->
+    <string name="nav_scan">Scanner</string>
+    <string name="nav_history">Historique</string>
+    <string name="nav_settings">Réglages</string>
+
+    <!-- Écran de scan -->
+    <string name="scan_hint">Visez un QR code. Rien ne s’ouvre tout seul.</string>
+    <string name="scan_manual_button">Saisir une adresse</string>
+    <string name="camera_permission_title">La caméra sert à lire les QR codes</string>
+    <string name="camera_permission_body">Les images restent sur votre téléphone : rien n’est enregistré ni envoyé.</string>
+    <string name="camera_permission_allow">Autoriser la caméra</string>
+    <string name="camera_denied_title">Accès à la caméra refusé</string>
+    <string name="camera_denied_body">Vous pouvez quand même saisir une adresse ou utiliser une puce NFC.</string>
+    <string name="camera_denied_settings">Ouvrir les réglages</string>
+    <string name="camera_error">Impossible de démarrer la caméra.</string>
+    <string name="nfc_ready">NFC : approchez une puce du téléphone pour la vérifier</string>
+    <string name="nfc_disabled">Le NFC est désactivé</string>
+    <string name="nfc_enable">Activer</string>
+    <string name="nfc_unavailable">Pas de NFC sur cet appareil</string>
+    <string name="nfc_unreadable">Puce NFC vide ou illisible</string>
+
+    <!-- Saisie manuelle -->
+    <string name="manual_title">Vérifier une adresse</string>
+    <string name="manual_label">Adresse du lien</string>
+    <string name="manual_placeholder">ex. https://exemple.fr</string>
+    <string name="manual_error_empty">Saisissez une adresse.</string>
+    <string name="manual_error_invalid">Ceci ne ressemble pas à une adresse web.</string>
+    <string name="manual_analyze">Analyser</string>
+
+    <!-- Verdicts -->
+    <string name="verdict_safe">Sûr</string>
+    <string name="verdict_suspicious">Suspect</string>
+    <string name="verdict_dangerous">Dangereux</string>
+    <string name="verdict_not_a_link">Pas un lien</string>
+    <string name="verdict_safe_summary">Aucun signe d’arnaque détecté.</string>
+    <string name="verdict_suspicious_summary">Quelques signes suspects : vérifiez bien avant d’ouvrir.</string>
+    <string name="verdict_dangerous_summary">Ce lien présente de forts signes d’arnaque. Ne l’ouvrez pas.</string>
+    <string name="verdict_not_a_link_summary">Ce code ne contient pas de lien web : rien ne peut s’ouvrir dans un navigateur.</string>
+
+    <!-- Types de contenu et sources -->
+    <string name="kind_link">Lien</string>
+    <string name="kind_wifi">Réseau Wi-Fi</string>
+    <string name="kind_phone">Numéro de téléphone</string>
+    <string name="kind_email">Adresse e-mail</string>
+    <string name="kind_sms">SMS</string>
+    <string name="kind_geo">Position géographique</string>
+    <string name="kind_text">Texte</string>
+    <string name="source_qr">QR code</string>
+    <string name="source_nfc">Puce NFC</string>
+    <string name="source_manual">Saisie</string>
+
+    <!-- Constats -->
+    <string name="finding_not_https">Connexion non chiffrée (http) : ce que vous tapez peut être intercepté.</string>
+    <string name="finding_https_ok">Connexion chiffrée (https).</string>
+    <string name="finding_ip_host">L’adresse est une IP (%1$s) au lieu d’un nom de site : les vrais sites ne font presque jamais ça.</string>
+    <string name="finding_userinfo">L’adresse contient un « @ » : tout ce qui est avant est ignoré, une ruse pour cacher le vrai site.</string>
+    <string name="finding_shortener">Lien raccourci (%1$s) : la vraie destination est cachée.</string>
+    <string name="finding_lookalike">Le nom imite « %1$s » (lettres changées ou déguisées).</string>
+    <string name="finding_brand">Utilise le nom « %1$s » sans être un site officiel de cette marque.</string>
+    <string name="finding_mixed_scripts">Des lettres de plusieurs alphabets (ex. cyrillique) sont mélangées pour imiter un vrai nom.</string>
+    <string name="finding_punycode">Nom de domaine avec des caractères non latins : vérifiez que c’est bien le site attendu.</string>
+    <string name="finding_risky_tld">L’extension %1$s est très utilisée par les sites d’arnaque.</string>
+    <string name="finding_free_hosting">Site hébergé gratuitement sur %1$s : n’importe qui peut en créer un.</string>
+    <string name="finding_many_subdomains">Adresse très longue avec beaucoup de sous-domaines, une technique pour noyer le vrai nom.</string>
+    <plurals name="finding_redirects">
+        <item quantity="one">%d redirection avant la destination finale.</item>
+        <item quantity="other">%d redirections avant la destination finale.</item>
+    </plurals>
+    <plurals name="finding_many_redirects">
+        <item quantity="one">%d redirection : beaucoup de détours pour cacher la destination.</item>
+        <item quantity="other">%d redirections : beaucoup de détours pour cacher la destination.</item>
+    </plurals>
+    <string name="finding_domain_changed">Le lien mène vers un autre site : %1$s.</string>
+    <string name="finding_unreachable">Le site ne répond pas ou n’existe pas.</string>
+    <plurals name="finding_new_domain">
+        <item quantity="one">Domaine créé il y a seulement %d jour.</item>
+        <item quantity="other">Domaine créé il y a seulement %d jours.</item>
+    </plurals>
+    <plurals name="finding_established_years">
+        <item quantity="one">Domaine enregistré depuis %d an.</item>
+        <item quantity="other">Domaine enregistré depuis %d ans.</item>
+    </plurals>
+    <plurals name="finding_established_days">
+        <item quantity="one">Domaine enregistré il y a %d jour.</item>
+        <item quantity="other">Domaine enregistré il y a %d jours.</item>
+    </plurals>
+    <string name="finding_safe_browsing_match">Signalé comme dangereux par Google Safe Browsing (%1$s).</string>
+    <string name="finding_safe_browsing_clean">Absent des listes de sites dangereux de Google Safe Browsing.</string>
+    <string name="finding_offline">Hors ligne : seule l’analyse sur le téléphone a été faite. Revérifiez une fois connecté.</string>
+    <string name="finding_safe_browsing_disabled">La vérification Google Safe Browsing n’est pas configurée dans cette version.</string>
+    <string name="finding_check_failed">Vérification %1$s indisponible pour le moment.</string>
+    <string name="threat_malware">logiciel malveillant</string>
+    <string name="threat_phishing">hameçonnage</string>
+    <string name="threat_unwanted">logiciel indésirable</string>
+    <string name="threat_other">menace</string>
+
+    <!-- Écran de résultat -->
+    <string name="result_title">Résultat</string>
+    <string name="result_analyzing">Analyse du lien…</string>
+    <string name="result_analyzing_detail">Suivi des redirections et vérification des listes de sites dangereux</string>
+    <string name="result_score_caption">score de risque sur 100</string>
+    <string name="result_scanned_link">Lien scanné</string>
+    <string name="result_destination">Destination finale</string>
+    <string name="result_chain">Chemin suivi</string>
+    <string name="result_why">Pourquoi ce verdict</string>
+    <string name="result_meta">%1$s · vérifié le %2$s</string>
+    <string name="result_open">Ouvrir</string>
+    <string name="result_dont_open">Ne pas ouvrir</string>
+    <string name="result_open_anyway">Ouvrir quand même</string>
+    <string name="result_open_anyway_title">Ouvrir quand même ?</string>
+    <string name="result_open_anyway_body">Ce lien a été jugé dangereux. Ne saisissez aucune information personnelle ou bancaire.</string>
+    <string name="result_copy">Copier</string>
+    <string name="result_copied">Copié</string>
+    <string name="result_share">Partager</string>
+    <string name="result_recheck">Revérifier</string>
+    <string name="result_delete">Supprimer</string>
+    <string name="result_delete_title">Supprimer ce scan ?</string>
+    <string name="result_not_found">Ce scan n’existe plus.</string>
+    <string name="result_no_browser">Aucune application ne peut ouvrir ce lien.</string>
+
+    <!-- Historique -->
+    <string name="history_title">Historique</string>
+    <string name="filter_all">Tous</string>
+    <string name="filter_safe">Sûrs</string>
+    <string name="filter_suspicious">Suspects</string>
+    <string name="filter_dangerous">Dangereux</string>
+    <string name="history_empty_title">Aucun scan pour l’instant</string>
+    <string name="history_empty_body">Les liens que vous vérifiez apparaîtront ici.</string>
+    <string name="history_empty_action">Scanner un code</string>
+    <string name="history_filter_empty">Aucun scan dans cette catégorie.</string>
+    <plurals name="history_alert">
+        <item quantity="one">%d lien de votre historique est maintenant signalé dangereux.</item>
+        <item quantity="other">%d liens de votre historique sont maintenant signalés dangereux.</item>
+    </plurals>
+    <string name="history_alert_show">Voir</string>
+    <string name="history_alert_dismiss">Masquer</string>
+    <string name="history_clear">Effacer l’historique</string>
+    <string name="history_clear_title">Effacer l’historique ?</string>
+    <string name="history_clear_body">Tous les scans seront supprimés de ce téléphone.</string>
+    <string name="history_clear_confirm">Effacer</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Réglages</string>
+    <string name="settings_alerts_title">Alertes hebdomadaires</string>
+    <string name="settings_alerts_body">Revérifie chaque semaine vos liens récents et vous prévient si l’un d’eux devient dangereux.</string>
+    <string name="settings_notifications_denied">Les notifications sont désactivées. Activez-les dans les réglages du téléphone pour recevoir les alertes.</string>
+    <string name="settings_open_system">Réglages du téléphone</string>
+    <string name="settings_privacy_title">Confidentialité</string>
+    <string name="settings_privacy_body">Votre historique reste sur ce téléphone. Pour l’analyse en ligne, seule l’adresse du lien est envoyée à Google Safe Browsing et au service RDAP, et l’app contacte le site pour suivre ses redirections, sans afficher la page. Pas de compte, pas de pub, pas de pistage.</string>
+    <string name="settings_about_title">À propos</string>
+    <string name="settings_safe_browsing_on">Google Safe Browsing : activé</string>
+    <string name="settings_safe_browsing_off">Google Safe Browsing : non configuré</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Alertes de sécurité</string>
+    <string name="notification_channel_description">Liens de votre historique devenus dangereux</string>
+    <string name="notification_title">Un lien est devenu dangereux</string>
+    <plurals name="notification_text">
+        <item quantity="one">%d lien de votre historique est maintenant signalé dangereux.</item>
+        <item quantity="other">%d liens de votre historique sont maintenant signalés dangereux.</item>
+    </plurals>
+</resources>

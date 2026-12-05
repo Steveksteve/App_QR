@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English (default). French translations are in values-fr/strings.xml. -->
+<resources>
+    <string name="app_name" translatable="false">QR Safe Pro</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Navigation -->
+    <string name="nav_scan">Scan</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Scan screen -->
+    <string name="scan_hint">Point at a QR code. Nothing opens by itself.</string>
+    <string name="scan_manual_button">Type an address</string>
+    <string name="camera_permission_title">The camera is used to read QR codes</string>
+    <string name="camera_permission_body">Images stay on your phone: nothing is recorded or sent.</string>
+    <string name="camera_permission_allow">Allow camera</string>
+    <string name="camera_denied_title">Camera access denied</string>
+    <string name="camera_denied_body">You can still type an address or use an NFC tag.</string>
+    <string name="camera_denied_settings">Open settings</string>
+    <string name="camera_error">The camera could not be started.</string>
+    <string name="nfc_ready">NFC: hold a tag near your phone to check it</string>
+    <string name="nfc_disabled">NFC is turned off</string>
+    <string name="nfc_enable">Turn on</string>
+    <string name="nfc_unavailable">This device has no NFC</string>
+    <string name="nfc_unreadable">Empty or unreadable NFC tag</string>
+
+    <!-- Manual entry -->
+    <string name="manual_title">Check an address</string>
+    <string name="manual_label">Link address</string>
+    <string name="manual_placeholder">e.g. https://example.com</string>
+    <string name="manual_error_empty">Enter an address.</string>
+    <string name="manual_error_invalid">This doesn’t look like a web address.</string>
+    <string name="manual_analyze">Check</string>
+
+    <!-- Verdicts -->
+    <string name="verdict_safe">Safe</string>
+    <string name="verdict_suspicious">Suspicious</string>
+    <string name="verdict_dangerous">Dangerous</string>
+    <string name="verdict_not_a_link">Not a link</string>
+    <string name="verdict_safe_summary">No sign of a scam was found.</string>
+    <string name="verdict_suspicious_summary">Some suspicious signs: check carefully before opening.</string>
+    <string name="verdict_dangerous_summary">This link shows strong signs of a scam. Don’t open it.</string>
+    <string name="verdict_not_a_link_summary">This code doesn’t contain a web link, so nothing can open in a browser.</string>
+
+    <!-- Content kinds and sources -->
+    <string name="kind_link">Link</string>
+    <string name="kind_wifi">Wi-Fi network</string>
+    <string name="kind_phone">Phone number</string>
+    <string name="kind_email">Email address</string>
+    <string name="kind_sms">Text message</string>
+    <string name="kind_geo">Location</string>
+    <string name="kind_text">Text</string>
+    <string name="source_qr">QR code</string>
+    <string name="source_nfc">NFC tag</string>
+    <string name="source_manual">Typed</string>
+
+    <!-- Findings -->
+    <string name="finding_not_https">Unencrypted connection (http): what you type could be intercepted.</string>
+    <string name="finding_https_ok">Encrypted connection (https).</string>
+    <string name="finding_ip_host">The address is an IP (%1$s) instead of a site name: real sites almost never do that.</string>
+    <string name="finding_userinfo">The address contains an “@”: everything before it is ignored, a trick to hide the real site.</string>
+    <string name="finding_shortener">Shortened link (%1$s): the real destination is hidden.</string>
+    <string name="finding_lookalike">The name imitates “%1$s” (letters swapped or disguised).</string>
+    <string name="finding_brand">Uses the name “%1$s” without being an official site of that brand.</string>
+    <string name="finding_mixed_scripts">Letters from several alphabets (e.g. Cyrillic) are mixed to imitate a real name.</string>
+    <string name="finding_punycode">Domain name with non-Latin characters: make sure it is the site you expect.</string>
+    <string name="finding_risky_tld">The %1$s extension is widely used by scam sites.</string>
+    <string name="finding_free_hosting">Free hosting on %1$s: anyone can create a site there.</string>
+    <string name="finding_many_subdomains">Very long address with many subdomains, a way to bury the real name.</string>
+    <plurals name="finding_redirects">
+        <item quantity="one">%d redirect before the final destination.</item>
+        <item quantity="other">%d redirects before the final destination.</item>
+    </plurals>
+    <plurals name="finding_many_redirects">
+        <item quantity="one">%d redirect: a lot of detours to hide the destination.</item>
+        <item quantity="other">%d redirects: a lot of detours to hide the destination.</item>
+    </plurals>
+    <string name="finding_domain_changed">The link leads to another site: %1$s.</string>
+    <string name="finding_unreachable">The site doesn’t respond or doesn’t exist.</string>
+    <plurals name="finding_new_domain">
+        <item quantity="one">Domain created only %d day ago.</item>
+        <item quantity="other">Domain created only %d days ago.</item>
+    </plurals>
+    <plurals name="finding_established_years">
+        <item quantity="one">Domain registered for %d year.</item>
+        <item quantity="other">Domain registered for %d years.</item>
+    </plurals>
+    <plurals name="finding_established_days">
+        <item quantity="one">Domain registered %d day ago.</item>
+        <item quantity="other">Domain registered %d days ago.</item>
+    </plurals>
+    <string name="finding_safe_browsing_match">Flagged as dangerous by Google Safe Browsing (%1$s).</string>
+    <string name="finding_safe_browsing_clean">Not on Google Safe Browsing’s lists of dangerous sites.</string>
+    <string name="finding_offline">Offline: only the on-device analysis was done. Check again once connected.</string>
+    <string name="finding_safe_browsing_disabled">Google Safe Browsing check is not set up in this build.</string>
+    <string name="finding_check_failed">%1$s check unavailable right now.</string>
+    <string name="threat_malware">malware</string>
+    <string name="threat_phishing">phishing</string>
+    <string name="threat_unwanted">unwanted software</string>
+    <string name="threat_other">threat</string>
+
+    <!-- Result screen -->
+    <string name="result_title">Result</string>
+    <string name="result_analyzing">Checking the link…</string>
+    <string name="result_analyzing_detail">Following redirects and checking lists of dangerous sites</string>
+    <string name="result_score_caption">risk score out of 100</string>
+    <string name="result_scanned_link">Scanned link</string>
+    <string name="result_destination">Final destination</string>
+    <string name="result_chain">Path followed</string>
+    <string name="result_why">Why this verdict</string>
+    <string name="result_meta">%1$s · checked %2$s</string>
+    <string name="result_open">Open</string>
+    <string name="result_dont_open">Don’t open</string>
+    <string name="result_open_anyway">Open anyway</string>
+    <string name="result_open_anyway_title">Open anyway?</string>
+    <string name="result_open_anyway_body">This link was rated dangerous. Don’t enter any personal or banking information.</string>
+    <string name="result_copy">Copy</string>
+    <string name="result_copied">Copied</string>
+    <string name="result_share">Share</string>
+    <string name="result_recheck">Check again</string>
+    <string name="result_delete">Delete</string>
+    <string name="result_delete_title">Delete this scan?</string>
+    <string name="result_not_found">This scan no longer exists.</string>
+    <string name="result_no_browser">No app can open this link.</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="filter_all">All</string>
+    <string name="filter_safe">Safe</string>
+    <string name="filter_suspicious">Suspicious</string>
+    <string name="filter_dangerous">Dangerous</string>
+    <string name="history_empty_title">No scans yet</string>
+    <string name="history_empty_body">The links you check will show up here.</string>
+    <string name="history_empty_action">Scan a code</string>
+    <string name="history_filter_empty">No scans in this category.</string>
+    <plurals name="history_alert">
+        <item quantity="one">%d link in your history is now flagged as dangerous.</item>
+        <item quantity="other">%d links in your history are now flagged as dangerous.</item>
+    </plurals>
+    <string name="history_alert_show">Show</string>
+    <string name="history_alert_dismiss">Dismiss</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_clear_title">Clear history?</string>
+    <string name="history_clear_body">All scans will be deleted from this phone.</string>
+    <string name="history_clear_confirm">Clear</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_alerts_title">Weekly alerts</string>
+    <string name="settings_alerts_body">Re-checks your recent links every week and warns you if one becomes dangerous.</string>
+    <string name="settings_notifications_denied">Notifications are off. Turn them on in your phone settings to get alerts.</string>
+    <string name="settings_open_system">Phone settings</string>
+    <string name="settings_privacy_title">Privacy</string>
+    <string name="settings_privacy_body">Your history stays on this phone. For the online check, only the link address is sent to Google Safe Browsing and to the RDAP service, and the app contacts the site to follow its redirects without displaying the page. No account, no ads, no tracking.</string>
+    <string name="settings_about_title">About</string>
+    <string name="settings_safe_browsing_on">Google Safe Browsing: on</string>
+    <string name="settings_safe_browsing_off">Google Safe Browsing: not set up</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Security alerts</string>
+    <string name="notification_channel_description">Links in your history that became dangerous</string>
+    <string name="notification_title">A link became dangerous</string>
+    <plurals name="notification_text">
+        <item quantity="one">%d link in your history is now flagged as dangerous.</item>
+        <item quantity="other">%d links in your history are now flagged as dangerous.</item>
+    </plurals>
+</resources>
