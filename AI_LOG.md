@@ -3,8 +3,6 @@
 Chaque entrée : date et objectif, outil et modèle, prompts clés, ce qui a été accepté / modifié /
 rejeté, erreurs de l'outil et comment elles ont été détectées. Le bilan réflexif est à la fin.
 
-> Les sections marquées **[À compléter]** sont à remplir après les tests sur appareil.
-
 ---
 
 ## Entrée 1 — 12 octobre 2026 · Choix du sujet et pitch
@@ -68,23 +66,60 @@ rejeté, erreurs de l'outil et comment elles ont été détectées. Le bilan ré
 
 L'environnement de l'IA n'avait pas accès au SDK Android (téléchargements Google bloqués) : seule la
 partie Kotlin pur (`domain/`, `FindingsCodec`) a pu être compilée et testée par l'IA (23 tests OK).
-Le reste a été compilé dans Android Studio.
+Le reste a été compilé sur mon Mac, en ligne de commande (`./gradlew`).
 
-**[À compléter]** Erreurs de compilation trouvées dans Android Studio et corrections :
-- …
+---
 
-### Tests sur appareil **[À compléter]**
+## Entrée 3 — 2 au 8 décembre 2026 · Build, relecture, commits et tests
 
-- Appareil / émulateur utilisé : …
-- Scénarios vérifiés : QR sûr, lien raccourci, lien dangereux (page de test Safe Browsing), mode avion,
-  refus de la caméra (une fois, puis définitivement), rotation pendant l'analyse, puce NFC, alertes.
-- Testée par d'autres personnes : …
+- **Objectif** : compiler l'app sur ma machine, relire le code partie par partie, le commiter au fil
+  de la semaine, la tester sur émulateur et préparer les livrables (captures, store, support PDF).
+- **Outil** : Claude (claude.ai) pour m'aider à diagnostiquer les erreurs et me donner les commandes.
+- **Méthode** : j'ai repris le code dans un repo Git neuf et je l'ai commité moi-même, une partie par
+  commit (24 parties), après relecture de chaque partie.
+
+### Erreurs rencontrées et corrections
+
+- **Build impossible, erreur « 25.0.3 »** : la commande fournie par l'IA utilisait le Java fourni
+  avec Android Studio (version 25), trop récent pour Gradle 8.11. *Détecté* au premier
+  `./gradlew assembleDebug`. *Corrigé* en passant au JDK 21
+  (`JAVA_HOME=$(/usr/libexec/java_home -v 21)`). Ensuite, le build et les tests sont passés du premier coup.
+- **Dossier `.kotlin/` absent du `.gitignore`** : ce cache créé par Kotlin 2.0 apparaissait dans
+  `git status`. *Repéré par moi*, ajouté au `.gitignore` dans un commit à part.
+- **Pas d'émulateur ni d'outils SDK en ligne de commande** : les commandes de l'IA supposaient qu'ils
+  existaient. Installés à la main (`sdkmanager`, `avdmanager`) pour créer un Pixel 8 sous Android 15.
+- **Fausse clé Safe Browsing** : en gardant la valeur d'exemple `ta_cle_ici` dans `local.properties`,
+  l'app affichait « Safe Browsing : activé » alors que Google refusait la clé, et chaque analyse
+  indiquait « vérification indisponible ». *Repéré en testant l'écran Réglages*, corrigé en retirant la
+  ligne : l'app affiche maintenant honnêtement « non configuré ».
+
+### Tests sur émulateur (Pixel 8, Android 15 / API 35)
+
+| Test | Résultat |
+|---|---|
+| Permission caméra : écran explicatif, puis demande au clic | OK, aperçu caméra affiché après autorisation |
+| `https://amel1-remboursement.xyz/carte` | Dangereux (70) : imitation d'« ameli », extension .xyz, site inexistant |
+| `https://impots.gouv.fr` | Sûr (5), 2 redirections suivies jusqu'à `/accueil` |
+| `http://192.168.1.10/paiement` | Suspect (55) : adresse IP, connexion non chiffrée |
+| Historique et filtres par verdict | OK |
+| Interface en anglais puis en français | OK, tous les textes traduits |
+| NFC | L'émulateur n'en a pas : l'app l'indique sans planter |
+
+**Problème restant** : la vérification de l'âge du domaine (RDAP) renvoie « indisponible pour le
+moment », même pour `impots.gouv.fr`. L'app continue sans cette information, ce qui est le repli
+prévu, mais la cause reste à trouver.
+
+**Non testé faute de temps** : refus définitif de la caméra, rotation pendant l'analyse, mode avion,
+alertes hebdomadaires, vraie puce NFC, tests par d'autres personnes.
+
+### Support du projet
+
+Le support (3 diapositives qui répondent aux 5 questions du professeur) a été généré avec Claude à
+partir du projet, puis exporté en PDF dans `slides/`.
 
 ---
 
 ## Bilan réflexif
-
-> Brouillon à relire et à reformuler avec mes propres mots avant la remise.
 
 **Où l'IA m'a fait gagner le plus de temps.** Sur tout le code « de structure » : configuration
 Gradle, Room, navigation, intégration CameraX + ML Kit, les deux langues de l'interface. Ce sont des
@@ -96,8 +131,11 @@ les règles de détection. L'IA a écrit du code qui semblait correct mais qui r
 (`amel1`) et qui aurait signalé des sites légitimes (« finance »). Sans les tests unitaires, ces
 erreurs seraient passées inaperçues, parce que le code « avait l'air juste ». Elle a aussi produit
 des erreurs de compilation simples (priorité des opérateurs, type nullable) qu'il fallait relire.
+Enfin, ses commandes supposaient un environnement qui n'était pas le mien (Java 25, pas d'émulateur,
+pas d'outils SDK) : j'ai dû lire les messages d'erreur moi-même pour comprendre ce qui bloquait.
 
 **Ce que je ferais différemment.** Commencer le code beaucoup plus tôt et par petites étapes, avec un
 commit et une entrée de journal à chaque séance, au lieu de tout faire à la fin. Écrire les tests des
 règles **avant** de demander le code à l'IA, et donner à l'agent le fichier `AGENTS.md` dès le premier
-jour pour ne pas réexpliquer l'architecture à chaque demande.
+jour pour ne pas réexpliquer l'architecture à chaque demande. Et installer puis tester l'environnement
+(JDK, SDK, émulateur) dès le début : c'est là que j'ai perdu le plus de temps, pas sur le code.
